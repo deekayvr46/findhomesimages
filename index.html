@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,10 +86,12 @@
 
     <h1>FindHomes - Property Image Gallery</h1>
 
+    <!-- Sea Ocean Shores -->
     <h2 class="section-title">Sea Ocean Shores</h2>
     <div class="image-count" id="seaCount">Loaded: 0 / 35</div>
     <div class="image-list" id="seaImageList"></div>
 
+    <!-- Chennai The Stay -->
     <h2 class="section-title">Chennai The Stay</h2>
     <div class="image-count" id="chennaiCount">Loaded: 0 / 28</div>
     <div class="image-list" id="chennaiImageList"></div>
@@ -104,6 +106,7 @@
             let loadedImages = 0;
 
             for (let i = 1; i <= totalImages; i++) {
+
                 const fileName = `${prefix}(${i}).jpeg`;
                 const imageURL = baseURL + encodeURIComponent(fileName);
 
@@ -151,9 +154,9 @@
             "seaCount"
         );
 
-        // Chennai The Stay: chennai_thestay(1).jpeg to (28).jpeg
+        // Chennai The Stay: chennai_thestay (1).jpeg to (28).jpeg
         displayImages(
-            "chennai_thestay",
+            "chennai_thestay ",
             28,
             "chennaiImageList",
             "chennaiCount"
@@ -162,4 +165,3 @@
 
 </body>
 </html>
-```

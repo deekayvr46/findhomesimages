@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +21,12 @@
 
         h1 {
             text-align: center;
+        }
+
+        #imageCount {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
         }
 
         .image-list {
@@ -58,6 +64,10 @@
         .image-item a:hover {
             text-decoration: underline;
         }
+
+        .not-found {
+            color: red;
+        }
     </style>
 </head>
 
@@ -65,17 +75,22 @@
 
     <h1>Sea Ocean Shores - Image List</h1>
 
+    <div id="imageCount">Loaded: 0 / 35</div>
+
     <div class="image-list" id="imageList"></div>
 
     <script>
         const imageList = document.getElementById("imageList");
+        const imageCount = document.getElementById("imageCount");
 
         const baseURL = "https://findhomesimages.vercel.app/images/";
 
-        for (let i = 1; i <= 33; i++) {
+        const totalImages = 35;
+        let loadedImages = 0;
+
+        for (let i = 1; i <= totalImages; i++) {
 
             const fileName = `sea-oceanshores (${i}).jpeg`;
-
             const imageURL = baseURL + encodeURIComponent(fileName);
 
             const item = document.createElement("div");
@@ -95,9 +110,15 @@
             link.target = "_blank";
             link.rel = "noopener noreferrer";
 
+            img.onload = () => {
+                loadedImages++;
+                imageCount.textContent =
+                    `Loaded: ${loadedImages} / ${totalImages}`;
+            };
+
             img.onerror = () => {
-                img.alt = "Image not found";
                 heading.textContent += " — Image not found";
+                heading.classList.add("not-found");
             };
 
             item.appendChild(heading);
@@ -110,4 +131,3 @@
 
 </body>
 </html>
-```

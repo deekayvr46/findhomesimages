@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Waves</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071b2b;
+            color: white;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.65)),
+                url("./images/waves-oceanshores%20(1).jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 85px);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 32px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: white;
+            color: #071b2b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <h1>Ocean Shores</h1>
+
+        <p>
+            Discover the beauty of the ocean.
+            Experience the waves, the breeze and the endless blue horizon.
+        </p>
+
+        <a href="#about" class="button">Explore More</a>
+    </section>
+
+    <section id="about" style="padding: 70px 20px; text-align: center;">
+        <h2>Welcome to Ocean Shores</h2>
+        <p style="margin: 20px auto;">
+            Let the ocean waves bring peace and inspiration.
+        </p>
+    </section>
+
+</body>
+</html>

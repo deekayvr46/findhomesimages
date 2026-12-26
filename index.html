@@ -1,10 +1,10 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocean Waves - All Images2</title>
+    <title>Ocean Waves & Pearl - All Images</title>
 
     <style>
         * {
@@ -58,56 +58,73 @@
         .image-item a:hover {
             text-decoration: underline;
         }
-
-        .status {
-            color: #777;
-            font-size: 14px;
-        }
     </style>
 </head>
 
 <body>
 
-    <h1>Ocean Waves - Image List</h1>
+    <h1>Ocean Waves & Pearl - Image List</h1>
 
     <div class="image-list" id="imageList"></div>
 
     <script>
-    const imageList = document.getElementById("imageList");
+        const imageList = document.getElementById("imageList");
 
-    const baseURL = "https://findhomesimages.vercel.app/images/";
+        const baseURL = "https://findhomesimages.vercel.app/images/";
 
-    for (let i = 1; i <= 20; i++) {
-        const fileName = `waves-oceanshores (${i}).jpeg`;
-        const imageURL = baseURL + encodeURIComponent(fileName);
+        const imageGroups = [
+            {
+                name: "waves-oceanshores",
+                count: 20
+            },
+            {
+                name: "pearl-oceanshores",
+                count: 25
+            }
+        ];
 
-        const item = document.createElement("div");
+        imageGroups.forEach(group => {
+            const section = document.createElement("div");
 
-        const heading = document.createElement("h3");
-        heading.textContent = `${i}. ${fileName}`;
+            const title = document.createElement("h2");
+            title.textContent = group.name;
+            imageList.appendChild(title);
 
-        const img = document.createElement("img");
-        img.src = imageURL;
-        img.alt = fileName;
-        img.loading = "lazy";
+            for (let i = 1; i <= group.count; i++) {
+                const fileName = `${group.name} (${i}).jpeg`;
+                const imageURL = baseURL + encodeURIComponent(fileName);
 
-        const link = document.createElement("a");
-        link.href = imageURL;
-        link.textContent = "Open original image";
-        link.target = "_blank";
+                const item = document.createElement("div");
+                item.className = "image-item";
 
-        img.onerror = () => {
-            img.alt = "Image not found";
-            heading.textContent += " — Image not found";
-        };
+                const heading = document.createElement("h3");
+                heading.textContent = `${i}. ${fileName}`;
 
-        item.appendChild(heading);
-        item.appendChild(img);
-        item.appendChild(link);
+                const img = document.createElement("img");
+                img.src = imageURL;
+                img.alt = fileName;
+                img.loading = "lazy";
 
-        imageList.appendChild(item);
-    }
-</script>
+                const link = document.createElement("a");
+                link.href = imageURL;
+                link.textContent = "Open original image";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                img.onerror = () => {
+                    img.alt = "Image not found";
+                    heading.textContent += " — Image not found";
+                };
+
+                item.appendChild(heading);
+                item.appendChild(img);
+                item.appendChild(link);
+
+                imageList.appendChild(item);
+            }
+        });
+    </script>
 
 </body>
 </html>
+```

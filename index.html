@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocean Waves & Pearl - All Images</title>
+    <title>Sea Ocean Shores - All Images</title>
 
     <style>
         * {
@@ -63,7 +63,7 @@
 
 <body>
 
-    <h1>Ocean Waves & Pearl - Image List</h1>
+    <h1>Sea Ocean Shores - Image List</h1>
 
     <div class="image-list" id="imageList"></div>
 
@@ -72,57 +72,40 @@
 
         const baseURL = "https://findhomesimages.vercel.app/images/";
 
-        const imageGroups = [
-            {
-                name: "waves-oceanshores",
-                count: 20
-            },
-            {
-                name: "pearl-oceanshores",
-                count: 24
-            }
-        ];
+        for (let i = 1; i <= 33; i++) {
 
-        imageGroups.forEach(group => {
-            const section = document.createElement("div");
+            const fileName = `sea-oceanshores (${i}).jpeg`;
 
-            const title = document.createElement("h2");
-            title.textContent = group.name;
-            imageList.appendChild(title);
+            const imageURL = baseURL + encodeURIComponent(fileName);
 
-            for (let i = 1; i <= group.count; i++) {
-                const fileName = `${group.name} (${i}).jpeg`;
-                const imageURL = baseURL + encodeURIComponent(fileName);
+            const item = document.createElement("div");
+            item.className = "image-item";
 
-                const item = document.createElement("div");
-                item.className = "image-item";
+            const heading = document.createElement("h3");
+            heading.textContent = `${i}. ${fileName}`;
 
-                const heading = document.createElement("h3");
-                heading.textContent = `${i}. ${fileName}`;
+            const img = document.createElement("img");
+            img.src = imageURL;
+            img.alt = fileName;
+            img.loading = "lazy";
 
-                const img = document.createElement("img");
-                img.src = imageURL;
-                img.alt = fileName;
-                img.loading = "lazy";
+            const link = document.createElement("a");
+            link.href = imageURL;
+            link.textContent = "Open original image";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
 
-                const link = document.createElement("a");
-                link.href = imageURL;
-                link.textContent = "Open original image";
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
+            img.onerror = () => {
+                img.alt = "Image not found";
+                heading.textContent += " — Image not found";
+            };
 
-                img.onerror = () => {
-                    img.alt = "Image not found";
-                    heading.textContent += " — Image not found";
-                };
+            item.appendChild(heading);
+            item.appendChild(img);
+            item.appendChild(link);
 
-                item.appendChild(heading);
-                item.appendChild(img);
-                item.appendChild(link);
-
-                imageList.appendChild(item);
-            }
-        });
+            imageList.appendChild(item);
+        }
     </script>
 
 </body>

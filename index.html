@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocean Waves Images</title>
+    <title>Ocean Waves - All Images</title>
 
     <style>
         * {
@@ -13,62 +13,112 @@
 
         body {
             margin: 0;
-            padding: 20px;
+            padding: 25px;
             font-family: Arial, sans-serif;
             background: #f5f5f5;
+            color: #222;
         }
 
-        h2 {
+        h1 {
             text-align: center;
         }
 
-        #imageList {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+        .image-list {
             max-width: 1000px;
-            margin: 25px auto;
+            margin: 30px auto;
         }
 
-        #imageList img {
+        .image-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .image-item h3 {
+            margin: 0 0 12px;
+        }
+
+        .image-item img {
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 8px;
+            border-radius: 6px;
+        }
+
+        .image-item a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #075bbb;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .image-item a:hover {
+            text-decoration: underline;
+        }
+
+        .status {
+            color: #777;
+            font-size: 14px;
         }
     </style>
 </head>
 
 <body>
 
-    <h2>Ocean Waves Image Collection</h2>
+    <h1>Ocean Waves - Image List</h1>
 
-    <div id="imageList"></div>
+    <div class="image-list" id="imageList"></div>
 
     <script>
         const imageList = document.getElementById("imageList");
 
-        const imageBaseURL = "https://findhomesimages.vercel.app/";
+        const baseURL = "https://findhomesimages.vercel.app/";
 
-        // Generate images from 1 to 20
         for (let i = 1; i <= 20; i++) {
-
-            const img = document.createElement("img");
 
             const fileName = `waves-oceanshores(${i}).jpeg`;
 
-            img.src = imageBaseURL + encodeURIComponent(fileName);
+            const imageURL = baseURL + encodeURIComponent(fileName);
 
-            img.alt = `Ocean Waves ${i}`;
+            const item = document.createElement("div");
+            item.className = "image-item";
 
+            const heading = document.createElement("h3");
+            heading.textContent = `${i}. ${fileName}`;
+
+            const img = document.createElement("img");
+            img.src = imageURL;
+            img.alt = fileName;
             img.loading = "lazy";
 
-            img.onerror = function () {
-                console.error("Image not found:", this.src);
-                this.remove();
+            const link = document.createElement("a");
+            link.href = imageURL;
+            link.textContent = "Open original image";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            const status = document.createElement("p");
+            status.className = "status";
+            status.textContent = "Loading image...";
+
+            img.onload = () => {
+                status.textContent = "Image loaded successfully";
             };
 
-            imageList.appendChild(img);
+            img.onerror = () => {
+                status.textContent = "Image not found";
+                img.style.display = "none";
+            };
+
+            item.appendChild(heading);
+            item.appendChild(img);
+            item.appendChild(link);
+            item.appendChild(status);
+
+            imageList.appendChild(item);
         }
     </script>
 

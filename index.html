@@ -1,10 +1,10 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sea Ocean Shores - All Images</title>
+    <title>FindHomes - Property Images</title>
 
     <style>
         * {
@@ -23,32 +23,42 @@
             text-align: center;
         }
 
-        #imageCount {
+        .section-title {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .image-count {
             text-align: center;
             margin: 15px 0;
             font-weight: bold;
         }
 
         .image-list {
-            max-width: 1000px;
-            margin: 30px auto;
+            max-width: 1200px;
+            margin: 25px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
 
         .image-item {
             background: white;
-            padding: 15px;
-            margin-bottom: 25px;
+            padding: 12px;
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
         .image-item h3 {
             margin: 0 0 12px;
+            font-size: 14px;
+            word-break: break-word;
         }
 
         .image-item img {
             width: 100%;
-            height: auto;
+            height: 220px;
+            object-fit: cover;
             display: block;
             border-radius: 6px;
         }
@@ -59,6 +69,7 @@
             color: #075bbb;
             text-decoration: none;
             word-break: break-all;
+            font-size: 13px;
         }
 
         .image-item a:hover {
@@ -73,61 +84,82 @@
 
 <body>
 
-    <h1>Sea Ocean Shores - Image List</h1>
+    <h1>FindHomes - Property Image Gallery</h1>
 
-    <div id="imageCount">Loaded: 0 / 35</div>
+    <h2 class="section-title">Sea Ocean Shores</h2>
+    <div class="image-count" id="seaCount">Loaded: 0 / 35</div>
+    <div class="image-list" id="seaImageList"></div>
 
-    <div class="image-list" id="imageList"></div>
+    <h2 class="section-title">Chennai The Stay</h2>
+    <div class="image-count" id="chennaiCount">Loaded: 0 / 28</div>
+    <div class="image-list" id="chennaiImageList"></div>
 
     <script>
-        const imageList = document.getElementById("imageList");
-        const imageCount = document.getElementById("imageCount");
-
         const baseURL = "https://findhomesimages.vercel.app/images/";
 
-        const totalImages = 35;
-        let loadedImages = 0;
+        function displayImages(prefix, totalImages, listId, countId) {
+            const imageList = document.getElementById(listId);
+            const imageCount = document.getElementById(countId);
 
-        for (let i = 1; i <= totalImages; i++) {
+            let loadedImages = 0;
 
-            const fileName = `sea-oceanshores (${i}).jpeg`;
-            const imageURL = baseURL + encodeURIComponent(fileName);
+            for (let i = 1; i <= totalImages; i++) {
+                const fileName = `${prefix}(${i}).jpeg`;
+                const imageURL = baseURL + encodeURIComponent(fileName);
 
-            const item = document.createElement("div");
-            item.className = "image-item";
+                const item = document.createElement("div");
+                item.className = "image-item";
 
-            const heading = document.createElement("h3");
-            heading.textContent = `${i}. ${fileName}`;
+                const heading = document.createElement("h3");
+                heading.textContent = `${i}. ${fileName}`;
 
-            const img = document.createElement("img");
-            img.src = imageURL;
-            img.alt = fileName;
-            img.loading = "lazy";
+                const img = document.createElement("img");
+                img.src = imageURL;
+                img.alt = fileName;
+                img.loading = "lazy";
 
-            const link = document.createElement("a");
-            link.href = imageURL;
-            link.textContent = "Open original image";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
+                const link = document.createElement("a");
+                link.href = imageURL;
+                link.textContent = "Open original image";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
 
-            img.onload = () => {
-                loadedImages++;
-                imageCount.textContent =
-                    `Loaded: ${loadedImages} / ${totalImages}`;
-            };
+                img.onload = () => {
+                    loadedImages++;
+                    imageCount.textContent =
+                        `Loaded: ${loadedImages} / ${totalImages}`;
+                };
 
-            img.onerror = () => {
-                heading.textContent += " — Image not found";
-                heading.classList.add("not-found");
-            };
+                img.onerror = () => {
+                    heading.textContent += " — Image not found";
+                    heading.classList.add("not-found");
+                };
 
-            item.appendChild(heading);
-            item.appendChild(img);
-            item.appendChild(link);
+                item.appendChild(heading);
+                item.appendChild(img);
+                item.appendChild(link);
 
-            imageList.appendChild(item);
+                imageList.appendChild(item);
+            }
         }
+
+        // Sea Ocean Shores: sea-oceanshores (1).jpeg to (35).jpeg
+        displayImages(
+            "sea-oceanshores ",
+            35,
+            "seaImageList",
+            "seaCount"
+        );
+
+        // Chennai The Stay: chennai_thestay(1).jpeg to (28).jpeg
+        displayImages(
+            "chennai_thestay",
+            28,
+            "chennaiImageList",
+            "chennaiCount"
+        );
     </script>
 
 </body>
 </html>
+```

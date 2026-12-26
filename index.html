@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Images</title>
+    <title>Ocean Waves - Image Gallery</title>
 
     <style>
         * {
@@ -19,52 +19,58 @@
         }
 
         h2 {
+            text-align: center;
             margin-bottom: 25px;
+            color: #222;
         }
 
-        #imageList {
+        .image-list {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 25px;
             max-width: 1000px;
             margin: auto;
         }
 
-        #imageList img {
+        .image-list img {
             width: 100%;
             height: auto;
             display: block;
             border-radius: 8px;
+            background: #ddd;
+        }
+
+        .image-list img:not([src]) {
+            display: none;
         }
     </style>
 </head>
 
 <body>
 
-    <h2>Image Collection</h2>
+    <h2>Ocean Waves Image Gallery</h2>
 
-    <div id="imageList"></div>
+    <div class="image-list" id="imageList"></div>
 
     <script>
-        // Add your image filenames here
-        const images = [
-            "waves-oceanshores (1).jpeg",
-            "image2.jpeg",
-            "image3.jpg",
-            "image4.png"
-        ];
-
         const imageList = document.getElementById("imageList");
 
-        // Loop through all images
-        images.forEach((imageName) => {
+        // Generate image names from 1 to 20
+        for (let i = 1; i <= 20; i++) {
+
             const img = document.createElement("img");
 
-            img.src = `./images/${encodeURIComponent(imageName)}`;
-            img.alt = imageName;
+            img.src = `./images/waves-oceanshores(${i}).jpeg`;
+
+            img.alt = `Ocean Waves ${i}`;
+
+            // Hide image if file is not found
+            img.onerror = function () {
+                this.style.display = "none";
+            };
 
             imageList.appendChild(img);
-        });
+        }
     </script>
 
 </body>

@@ -73,54 +73,41 @@
     <div class="image-list" id="imageList"></div>
 
     <script>
-        const imageList = document.getElementById("imageList");
+    const imageList = document.getElementById("imageList");
 
-        const baseURL = "https://findhomesimages.vercel.app/";
+    const baseURL = "https://findhomesimages.vercel.app/images/";
 
-        for (let i = 1; i <= 20; i++) {
+    for (let i = 1; i <= 20; i++) {
+        const fileName = `waves-oceanshores (${i}).jpeg`;
+        const imageURL = baseURL + encodeURIComponent(fileName);
 
-            const fileName = `waves-oceanshores(${i}).jpeg`;
+        const item = document.createElement("div");
 
-            const imageURL = baseURL + encodeURIComponent(fileName);
+        const heading = document.createElement("h3");
+        heading.textContent = `${i}. ${fileName}`;
 
-            const item = document.createElement("div");
-            item.className = "image-item";
+        const img = document.createElement("img");
+        img.src = imageURL;
+        img.alt = fileName;
+        img.loading = "lazy";
 
-            const heading = document.createElement("h3");
-            heading.textContent = `${i}. ${fileName}`;
+        const link = document.createElement("a");
+        link.href = imageURL;
+        link.textContent = "Open original image";
+        link.target = "_blank";
 
-            const img = document.createElement("img");
-            img.src = imageURL;
-            img.alt = fileName;
-            img.loading = "lazy";
+        img.onerror = () => {
+            img.alt = "Image not found";
+            heading.textContent += " — Image not found";
+        };
 
-            const link = document.createElement("a");
-            link.href = imageURL;
-            link.textContent = "Open original image";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
+        item.appendChild(heading);
+        item.appendChild(img);
+        item.appendChild(link);
 
-            const status = document.createElement("p");
-            status.className = "status";
-            status.textContent = "Loading image...";
-
-            img.onload = () => {
-                status.textContent = "Image loaded successfully";
-            };
-
-            img.onerror = () => {
-                status.textContent = "Image not found";
-                img.style.display = "none";
-            };
-
-            item.appendChild(heading);
-            item.appendChild(img);
-            item.appendChild(link);
-            item.appendChild(status);
-
-            imageList.appendChild(item);
-        }
-    </script>
+        imageList.appendChild(item);
+    }
+</script>
 
 </body>
 </html>
